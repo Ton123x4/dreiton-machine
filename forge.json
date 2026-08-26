@@ -50,6 +50,6 @@
             "from": "packages/dreiton-shared/dreiton_md.h",
             "to": "include/dreiton_md.h"
         },
-        "license.txt"
+        "LICENSE.txt"
     ]
 }
