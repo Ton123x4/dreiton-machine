@@ -1,0 +1,140 @@
+// The Dreiton Authors - Copyright 2024-2026
+// Use of this source code is subject to the terms and conditions defined in LICENSE.
+
+// Dreiton ISA opcode table, defined via the OPDEF macro.
+//
+//      N: None
+//      R: Register
+//      C: Constant
+//      T: Target
+//      F: Function
+//      I: Immediate
+//      V: Immediate value or Local Function
+//
+// Security-check categories (used by the bytecode verifier):
+//
+//      Safe: no validation required
+//      Register: validates register operands
+//      Immediate: validates register with immediate operand
+//      Constant: validates constant table indices
+//      Function: validates function table indices
+//      Branch: validates unconditional branch targets
+//      CBranch: validates conditional branch targets
+//      Terminator: marks a function-ending instruction
+
+#define DREITON_ISA_VERSION 1
+
+// Flow-control Instructions
+
+OPDEF(OP_SAVE,      "save",     N,      Safe,       0x00)
+OPDEF(OP_DROP,      "drop",     N,      Safe,       0x01)
+OPDEF(OP_BEQ,       "beq",      T,      CBranch,    0x02)
+OPDEF(OP_BNE,       "bne",      T,      CBranch,    0x03)
+OPDEF(OP_BLT,       "blt",      T,      CBranch,    0x04)
+OPDEF(OP_BLE,       "ble",      T,      CBranch,    0x05)
+OPDEF(OP_BGT,       "bgt",      T,      CBranch,    0x06)
+OPDEF(OP_BGE,       "bge",      T,      CBranch,    0x07)
+OPDEF(OP_GOTO,      "goto",     T,      Branch,     0x08)
+OPDEF(OP_CALL,      "call",     F,      Function,   0x09)
+OPDEF(OP_BREAK,     "break",    N,      Terminator, 0x0A)
+OPDEF(OP_RAISE,     "raise",    N,      Terminator, 0x0B)
+OPDEF(OP_RET,       "ret",      N,      Terminator, 0x0C)
+
+// Control Instructions
+
+OPDEF(OP_LOAD,      "load",     R,      Register,   0x0D)
+OPDEF(OP_LOADV,     "loadv",    V,      Safe,       0x0E)
+OPDEF(OP_LOADK,     "loadk",    C,      Constant,   0x0F)
+OPDEF(OP_LOADI,     "loadi",    RI,     Immediate,  0x10)
+OPDEF(OP_STORE,     "store",    R,      Register,   0x11)
+OPDEF(OP_MOVE,      "move",     RR,     Register,   0x12)
+OPDEF(OP_EXCH,      "exch",     RR,     Register,   0x13)
+OPDEF(OP_SENDV,     "sendv",    V,      Safe,       0x14)
+OPDEF(OP_SENDK,     "sendk",    C,      Constant,   0x15)
+OPDEF(OP_SENDR,     "sendr",    R,      Register,   0x16)
+
+// Comparation Instructions
+
+OPDEF(OP_ICMP,      "icmp",     RRR,    Register,   0x17)
+OPDEF(OP_LCMP,      "lcmp",     RRR,    Register,   0x18)
+OPDEF(OP_FCMP,      "fcmp",     RRR,    Register,   0x19)
+OPDEF(OP_DCMP,      "dcmp",     RRR,    Register,   0x1A)
+
+OPDEF(OP_SEQ,       "seq",      RR,     Register,   0x1B)
+OPDEF(OP_SNE,       "sne",      RR,     Register,   0x1C)
+OPDEF(OP_SLT,       "slt",      RR,     Register,   0x1D)
+OPDEF(OP_SLE,       "sle",      RR,     Register,   0x1E)
+OPDEF(OP_SGT,       "sgt",      RR,     Register,   0x1F)
+OPDEF(OP_SGE,       "sge",      RR,     Register,   0x20)
+
+// Logic Instructions
+
+OPDEF(OP_IAND,      "iand",     RRR,    Register,   0x21)
+OPDEF(OP_IOR,       "ior",      RRR,    Register,   0x22)
+OPDEF(OP_IXOR,      "ixor",     RRR,    Register,   0x23)
+OPDEF(OP_INOT,      "inot",     RR,     Register,   0x24)
+OPDEF(OP_ISHL,      "ishl",     RRR,    Register,   0x25)
+OPDEF(OP_ISHR,      "ishr",     RRR,    Register,   0x26)
+OPDEF(OP_ISAR,      "isar",     RRR,    Register,   0x27)
+OPDEF(OP_ISWAP,     "iswap",    RR,     Register,   0x28)
+
+OPDEF(OP_LAND,      "land",     RRR,    Register,   0x29)
+OPDEF(OP_LOR,       "lor",      RRR,    Register,   0x2A)
+OPDEF(OP_LXOR,      "lxor",     RRR,    Register,   0x2B)
+OPDEF(OP_LNOT,      "lnot",     RR,     Register,   0x2C)
+OPDEF(OP_LSHL,      "lshl",     RRR,    Register,   0x2D)
+OPDEF(OP_LSHR,      "lshr",     RRR,    Register,   0x2E)
+OPDEF(OP_LSAR,      "lsar",     RRR,    Register,   0x2F)
+OPDEF(OP_LSWAP,     "lswap",    RR,     Register,   0x30)
+
+// Arithmetic Instructions
+
+OPDEF(OP_IINC,      "iinc",     RR,     Register,   0x31)
+OPDEF(OP_IDEC,      "idec",     RR,     Register,   0x32)
+OPDEF(OP_IADD,      "iadd",     RRR,    Register,   0x33)
+OPDEF(OP_ISUB,      "isub",     RRR,    Register,   0x34)
+OPDEF(OP_IMUL,      "imul",     RRR,    Register,   0x35)
+OPDEF(OP_IDIV,      "idiv",     RRR,    Register,   0x36)
+OPDEF(OP_IREM,      "irem",     RRR,    Register,   0x37)
+
+OPDEF(OP_LINC,      "linc",     RR,     Register,   0x38)
+OPDEF(OP_LDEC,      "ldec",     RR,     Register,   0x39)
+OPDEF(OP_LADD,      "ladd",     RRR,    Register,   0x3A)
+OPDEF(OP_LSUB,      "lsub",     RRR,    Register,   0x3B)
+OPDEF(OP_LMUL,      "lmul",     RRR,    Register,   0x3C)
+OPDEF(OP_LDIV,      "ldiv",     RRR,    Register,   0x3D)
+OPDEF(OP_LREM,      "lrem",     RRR,    Register,   0x3E)
+
+OPDEF(OP_FINC,      "finc",     RR,     Register,   0x3F)
+OPDEF(OP_FDEC,      "fdec",     RR,     Register,   0x40)
+OPDEF(OP_FADD,      "fadd",     RRR,    Register,   0x41)
+OPDEF(OP_FSUB,      "fsub",     RRR,    Register,   0x42)
+OPDEF(OP_FMUL,      "fmul",     RRR,    Register,   0x43)
+OPDEF(OP_FDIV,      "fdiv",     RRR,    Register,   0x44)
+OPDEF(OP_FMOD,      "frem",     RRR,    Register,   0x45)
+
+OPDEF(OP_DINC,      "dinc",     RR,     Register,   0x46)
+OPDEF(OP_DDEC,      "ddec",     RR,     Register,   0x47)
+OPDEF(OP_DADD,      "dadd",     RRR,    Register,   0x48)
+OPDEF(OP_DSUB,      "dsub",     RRR,    Register,   0x49)
+OPDEF(OP_DMUL,      "dmul",     RRR,    Register,   0x4A)
+OPDEF(OP_DDIV,      "ddiv",     RRR,    Register,   0x4B)
+OPDEF(OP_DMOD,      "drem",     RRR,    Register,   0x4C)
+
+// Cast Instructions
+
+OPDEF(OP_ITOL,      "itol",     RR,     Register,   0x4D)
+OPDEF(OP_ITOF,      "itof",     RR,     Register,   0x4E)
+OPDEF(OP_ITOD,      "itod",     RR,     Register,   0x4F)
+
+OPDEF(OP_LTOI,      "ltoi",     RR,     Register,   0x50)
+OPDEF(OP_LTOF,      "ltof",     RR,     Register,   0x51)
+OPDEF(OP_LTOD,      "ltod",     RR,     Register,   0x52)
+
+OPDEF(OP_FTOI,      "ftoi",     RR,     Register,   0x53)
+OPDEF(OP_FTOL,      "ftol",     RR,     Register,   0x54)
+OPDEF(OP_FTOD,      "ftod",     RR,     Register,   0x55)
+
+OPDEF(OP_DTOI,      "dtoi",     RR,     Register,   0x56)
+OPDEF(OP_DTOL,      "dtol",     RR,     Register,   0x57)
+OPDEF(OP_DTOF,      "dtof",     RR,     Register,   0x58)

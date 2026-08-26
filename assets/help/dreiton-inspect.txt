@@ -1,0 +1,18 @@
+Usage: dreiton-inspect [options] <arguments>
+
+Options:
+  --host <host>                  Debug server host (default: 127.0.0.1)
+  --port <port>                  Debug server port (default: 2026)
+  -cs, --call-stack <size>       Set call stack size (default: 65535)
+  -rs, --register-stack <size>   Set register stack size (default: 65535)
+  -M, --module <file>            Module file to execute
+  -E, --entrypoint <name>        Set the entrypoint name (default: main)
+  -v, --version                  Print build information
+  -h, --help                     Show this help message
+
+Examples:
+  dreiton-inspect --module Payload.kit
+  dreiton-inspect -M Payload.kit --host 127.0.0.1 --port 2026
+  dreiton-inspect -M Payload.kit -E main
+  dreiton-inspect -M Payload.kit -cs 4096 -rs 4096
+  dreiton-inspect -M Payload.kit arg1 arg2

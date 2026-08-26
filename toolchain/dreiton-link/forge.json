@@ -1,0 +1,25 @@
+{
+    "id": "toolchain/dreiton-link",
+    "type": "executable",
+    "target": "bin/dreiton-link",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20",
+        "-Wno-c23-extensions"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-linker",
+        "dreiton-image",
+        "stdext"
+    ]
+}

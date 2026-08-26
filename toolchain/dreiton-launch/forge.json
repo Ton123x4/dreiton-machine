@@ -1,0 +1,30 @@
+{
+    "id": "toolchain/dreiton-launch",
+    "target": "bin/dreiton-launch",
+    "type": "executable",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20",
+        "-Wno-c23-extensions"
+    ],
+    "libraries": {
+        "windows": [
+            "Ws2_32"
+        ],
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-image",
+        "dreiton-debug",
+        "dreiton-decoder",
+        "dreiton-runtime",
+        "stdext"
+    ]
+}

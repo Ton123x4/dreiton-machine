@@ -1,0 +1,27 @@
+{
+    "id": "dreiton-image",
+    "type": "library",
+    "target": "lib/dreiton-image",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "flags": {
+        "posix": [
+            "-fPIC"
+        ]
+    },
+    "cflags": [
+        "-std=c++20"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "stdext"
+    ]
+}

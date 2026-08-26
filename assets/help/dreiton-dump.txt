@@ -1,0 +1,19 @@
+Usage: dreiton-dump [options] <input>
+
+Options:
+  -h, --header              Dump the module header
+  -r, --relocs              Dump relocation entries
+  -l, --locals              Dump local symbols
+  -L, --lines               Dump source line information
+  -c, --constants           Dump constants
+  -f, --functions           Dump functions
+  -p, --payload             Dump function payloads
+  --version                 Print build information
+  --help                    Show this help message
+
+Examples:
+  dreiton-dump Payload.kit --header
+  dreiton-dump Payload.kit --header --relocs --locals
+  dreiton-dump Payload.kit --functions
+  dreiton-dump Payload.kit --functions --payload
+  dreiton-dump Payload.kit -h -r -l -L -c -f -p

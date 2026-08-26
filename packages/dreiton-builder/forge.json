@@ -1,0 +1,29 @@
+{
+    "id": "dreiton-builder",
+    "type": "shared",
+    "target": "lib/dreiton-builder",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "flags": {
+        "posix": [
+            "-fPIC"
+        ]
+    },
+    "cflags": [
+        "-std=c++20"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-assembler",
+        "dreiton-image",
+        "stdext"
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "id": "toolchain/dreiton-asm",
+    "type": "executable",
+    "target": "bin/dreiton-asm",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20",
+        "-Wno-c23-extensions"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-assembler",
+        "dreiton-image",
+        "stdext"
+    ]
+}

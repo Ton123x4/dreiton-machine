@@ -1,0 +1,16 @@
+Usage: dreiton-launch [options] <arguments>
+
+Options:
+  -cs, --call-stack <size>      Set call stack size (default: 65535)
+  -rs, --register-stack <size>  Set register stack size (default: 65535)
+  -M, --module <file>           Module file to execute
+  -E, --entrypoint <name>       Set the entrypoint name (default: main)
+  -v, --version                 Print build information
+  -h, --help                    Show this help message
+
+Examples:
+  dreiton-launch --module Payload.kit
+  dreiton-launch -M Payload.kit
+  dreiton-launch -M Payload.kit -E main
+  dreiton-launch -M Payload.kit -cs 4096 -rs 4096
+  dreiton-launch -M Payload.kit arg1 arg2

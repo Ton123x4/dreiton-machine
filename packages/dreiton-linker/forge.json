@@ -1,0 +1,23 @@
+{
+    "id": "dreiton-linker",
+    "type": "library",
+    "target": ".internal/dreiton-linker",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-image",
+        "stdext"
+    ]
+}

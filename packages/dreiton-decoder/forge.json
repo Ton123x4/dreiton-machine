@@ -1,0 +1,23 @@
+{
+    "id": "dreiton-decoder",
+    "type": "library",
+    "target": ".internal/dreiton-decoder",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-image",
+        "stdext"
+    ]
+}

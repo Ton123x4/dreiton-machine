@@ -1,0 +1,25 @@
+{
+    "id": "toolchain/dreiton-dump",
+    "type": "executable",
+    "target": "bin/dreiton-dump",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20",
+        "-Wno-c23-extensions"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-decoder",
+        "dreiton-image",
+        "stdext"
+    ]
+}

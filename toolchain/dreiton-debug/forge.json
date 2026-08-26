@@ -1,0 +1,28 @@
+{
+    "id": "toolchain/dreiton-dbg",
+    "type": "executable",
+    "target": "bin/dreiton-debug",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20",
+        "-Wno-c23-extensions"
+    ],
+    "libraries": {
+        "windows": [
+            "Ws2_32"
+        ],
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-debug",
+        "dreiton-image",
+        "stdext"
+    ]
+}

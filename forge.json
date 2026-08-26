@@ -1,0 +1,55 @@
+{
+    "storage": {
+        "compiler": {
+            "posix": {
+                "USE_CLANG": "clang",
+                "default": "gcc"
+            },
+            "default": "clang"
+        }
+    },
+    "includes": [
+        "packages/",
+        "packages/dreiton-shared"
+    ],
+    "packages": [
+        "packages/dreiton-assembler",
+        "packages/dreiton-builder",
+        "packages/dreiton-debug",
+        "packages/dreiton-decoder",
+        "packages/dreiton-image",
+        "packages/dreiton-linker",
+        "packages/dreiton-runtime",
+        "packages/dreiton-runtime/inspect.json",
+
+        "toolchain/dreiton-asm",
+        "toolchain/dreiton-link",
+        "toolchain/dreiton-dump",
+        "toolchain/dreiton-debug",
+        "toolchain/dreiton-launch",
+        "toolchain/dreiton-launch/inspect.json"
+    ],
+    "dependencies": [
+        {
+            "id": "stdext",
+            "includes": [ "include" ],
+            "libpaths": [ "lib" ],
+            "libraries": [ "stdext" ]
+        }
+    ],
+    "resources": [
+        {
+            "from": "packages/dreiton-builder/include",
+            "to": "include"
+        },
+        {
+            "from": "packages/dreiton-runtime/include",
+            "to": "include"
+        },
+        {
+            "from": "packages/dreiton-shared/dreiton_md.h",
+            "to": "include/dreiton_md.h"
+        },
+        "license.txt"
+    ]
+}

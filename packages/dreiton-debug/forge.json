@@ -1,0 +1,22 @@
+{
+    "id": "dreiton-debug",
+    "type": "library",
+    "target": ".internal/dreiton-debug",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "cflags": [
+        "-std=c++20"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "stdext"
+    ]
+}

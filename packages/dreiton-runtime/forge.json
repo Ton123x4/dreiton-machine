@@ -1,0 +1,31 @@
+{
+    "id": "dreiton-runtime",
+    "target": "lib/dreiton-runtime",
+    "type": "shared",
+    "includes": [
+        "include",
+        "internal"
+    ],
+    "sources": [
+        "src"
+    ],
+    "flags": {
+        "posix": [
+            "-fPIC"
+        ]
+    },
+    "cflags": [
+        "-O3",
+        "-std=c++20",
+        "-Wno-c99-designator"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-image",
+        "stdext"
+    ]
+}

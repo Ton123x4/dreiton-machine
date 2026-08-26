@@ -1,0 +1,16 @@
+# Forge generated directory
+/.forge
+
+# Editor
+/.cache
+/.clangd
+/.idea
+/.vs
+/.vscode
+/.zed
+
+# OS specific
+.DS_Store
+
+# Dreiton Files
+*.kit

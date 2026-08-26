@@ -1,0 +1,28 @@
+{
+    "id": "dreiton-assembler",
+    "type": "library",
+    "target": "lib/dreiton-assembler",
+    "includes": [
+        "include"
+    ],
+    "sources": [
+        "src"
+    ],
+    "flags": {
+        "posix": [
+            "-fPIC"
+        ]
+    },
+    "cflags": [
+        "-std=c++20"
+    ],
+    "libraries": {
+        "posix": [
+            "stdc++"
+        ]
+    },
+    "requires": [
+        "dreiton-image",
+        "stdext"
+    ]
+}

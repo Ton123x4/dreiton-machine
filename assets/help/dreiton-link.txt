@@ -1,0 +1,13 @@
+Usage: dreiton-link [options] <input...>
+
+Options:
+  -o, --output <file>       Output module file (default: Payload.kit)
+  -v, --version             Print build information
+  -h, --help                Show this help message
+
+Examples:
+  dreiton-link module1.kit module2.kit
+  dreiton-link module1.kit module2.kit --output Payload.kit
+  dreiton-link -o output.kit module1.kit module2.kit
+  dreiton-link ./modules
+  dreiton-link ./modules --output Payload.kit

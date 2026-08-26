@@ -1,0 +1,13 @@
+Usage: dreiton-debug [options]
+
+Options:
+  --host <host>             Debug server host (default: 127.0.0.1)
+  --port <port>             Debug server port (default: 2026)
+  --version, -v             Print build information
+  --help, -h                Show this help message
+
+Examples:
+  dreiton-debug
+  dreiton-debug --host 192.168.1.10
+  dreiton-debug --port 2026
+  dreiton-debug --host 192.168.1.10 --port 2026

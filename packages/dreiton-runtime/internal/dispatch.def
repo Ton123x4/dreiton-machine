@@ -1,0 +1,34 @@
+#define HANDLER_NAME(opcode)    HANDLE_##opcode
+#define DISPATCH_NAME           __dispatch_table
+
+#define INT_GET_PC              current_frame->program_counter
+#define INT_INC_PC              ++INT_GET_PC
+
+#if USE_COMPUTED_GOTO
+#define INT_FETCH               (instruction = INT_INC_PC)
+#define INT_SYNC                (instruction = INT_GET_PC)
+#define INT_DISPATCH(opcode)    goto *DISPATCH_NAME[opcode];
+#define INT_CASE(opcode)        HANDLER_NAME(opcode):
+#define INT_DEFAULT()           INT_CASE(FALLBACK)
+#define INT_NEXT                INT_DISPATCH(INT_FETCH->opcode);
+#define INT_REDIRECT            INT_DISPATCH(INT_SYNC->opcode);
+#define INT_UPDATE              INT_FETCH; continue;
+#else
+#define INT_FETCH               (INT_INC_PC)
+#define INT_DISPATCH(opcode)    switch (opcode)
+#define INT_CASE(opcode)        case opcode:
+#define INT_DEFAULT()           default:
+#define INT_NEXT                INT_FETCH; break;
+#define INT_REDIRECT            INT_NEXT;
+#define INT_UPDATE              INT_NEXT;
+#endif
+
+#if USE_COMPUTED_GOTO
+static const void* DISPATCH_NAME[256] = {
+    [0 ... 255] = &&HANDLE_FALLBACK,
+
+    #define OPDEF(O, N, T, S, B) [O] = &&HANDLER_NAME(O),
+    #include "opcodes.def"
+    #undef OPDEF
+};
+#endif

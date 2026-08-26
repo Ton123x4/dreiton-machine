@@ -1,0 +1,16 @@
+Usage: dreiton-asm [options] <input>
+
+Assemble a Dreiton source file into a module payload.
+
+Arguments:
+  <input>                   Input source file to assemble
+
+Options:
+  --output, -o <file>       Output file name (default: Payload.kit)
+  --version, -v             Print build information
+  --help, -h                Show this help message
+
+Examples:
+  dreiton-asm program.asm
+  dreiton-asm program.asm --output output.kit
+  dreiton-asm program.asm -o output.kit
