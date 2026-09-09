@@ -1,5 +1,5 @@
 {
-    "id": "toolchain/dreiton-asm",
+    "name": "toolchain/dreiton-asm",
     "type": "executable",
     "target": "bin/dreiton-asm",
     "includes": [

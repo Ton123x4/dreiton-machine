@@ -1,5 +1,5 @@
 {
-    "id": "toolchain/dreiton-link",
+    "name": "toolchain/dreiton-link",
     "type": "executable",
     "target": "bin/dreiton-link",
     "includes": [

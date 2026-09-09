@@ -1,5 +1,5 @@
 {
-    "id": "toolchain/dreiton-launch",
+    "name": "toolchain/dreiton-launch",
     "target": "bin/dreiton-launch",
     "type": "executable",
     "includes": [

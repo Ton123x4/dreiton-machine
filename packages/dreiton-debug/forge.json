@@ -1,5 +1,5 @@
 {
-    "id": "dreiton-debug",
+    "name": "dreiton-debug",
     "type": "library",
     "target": ".internal/dreiton-debug",
     "includes": [

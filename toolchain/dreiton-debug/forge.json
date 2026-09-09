@@ -1,5 +1,5 @@
 {
-    "id": "toolchain/dreiton-dbg",
+    "name": "toolchain/dreiton-dbg",
     "type": "executable",
     "target": "bin/dreiton-debug",
     "includes": [

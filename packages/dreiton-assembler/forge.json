@@ -1,5 +1,5 @@
 {
-    "id": "dreiton-assembler",
+    "name": "dreiton-assembler",
     "type": "library",
     "target": "lib/dreiton-assembler",
     "includes": [

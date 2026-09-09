@@ -1,5 +1,5 @@
 {
-    "id": "dreiton-image",
+    "name": "dreiton-image",
     "type": "library",
     "target": "lib/dreiton-image",
     "includes": [

@@ -1,5 +1,5 @@
 {
-    "id": "dreiton-linker",
+    "name": "dreiton-linker",
     "type": "library",
     "target": ".internal/dreiton-linker",
     "includes": [

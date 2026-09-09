@@ -31,7 +31,7 @@
     ],
     "dependencies": [
         {
-            "id": "stdext",
+            "name": "stdext",
             "includes": [ "include" ],
             "libpaths": [ "lib" ],
             "libraries": [ "stdext" ]

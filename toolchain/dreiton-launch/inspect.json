@@ -1,5 +1,5 @@
 {
-    "id": "toolchain/dreiton-inspect",
+    "name": "toolchain/dreiton-inspect",
     "target": "bin/dreiton-inspect",
     "type": "executable",
     "includes": [

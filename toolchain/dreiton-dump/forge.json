@@ -1,5 +1,5 @@
 {
-    "id": "toolchain/dreiton-dump",
+    "name": "toolchain/dreiton-dump",
     "type": "executable",
     "target": "bin/dreiton-dump",
     "includes": [

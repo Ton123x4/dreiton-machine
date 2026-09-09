@@ -1,5 +1,5 @@
 {
-    "id": "dreiton-runtime",
+    "name": "dreiton-runtime",
     "target": "lib/dreiton-runtime",
     "type": "shared",
     "includes": [

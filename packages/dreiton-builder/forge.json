@@ -1,5 +1,5 @@
 {
-    "id": "dreiton-builder",
+    "name": "dreiton-builder",
     "type": "shared",
     "target": "lib/dreiton-builder",
     "includes": [

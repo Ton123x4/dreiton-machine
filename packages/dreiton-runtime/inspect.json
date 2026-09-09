@@ -1,5 +1,5 @@
 {
-    "id": "dreiton-iruntime",
+    "name": "dreiton-iruntime",
     "target": "lib/dreiton-iruntime",
     "type": "shared",
     "defines": [
