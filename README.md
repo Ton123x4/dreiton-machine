@@ -2,7 +2,9 @@
 
 # The Dreiton Project
 
-**Dreiton** is a register machine focused on being a stable, lightweight, and extensible platform, designed so that its opcodes never need to change over time. Instead of continuously growing the core of the VM, Dreiton grows through APIs provided by the host.
+**Dreiton** is a personal hobby and experimental project. It is a register machine focused on being a stable, lightweight, and extensible platform, designed so that its opcodes never need to change over time. Instead of continuously growing the core of the VM, Dreiton grows through APIs provided by the host.
+
+Dreiton is not currently a primary focus of development, and there are no current plans for further development. The project remains available as a reference and as an example of an experimental project developed for personal use.
 
 ## Philosophy
 
@@ -18,28 +20,28 @@ The host provides and registers APIs during the **bootloader process**, while th
 
 ## Sandbox and Security
 
-- Dreiton runs in a sandbox with no direct memory access from bytecode.
-- A bytecode verifier checks the module before execution and rejects unsafe or invalid bytecode.
-- APIs are registered exclusively by the host during the **bootloader** process, when the VM is being configured.
-- Bytecode cannot load APIs or otherwise control which host functions are available.
-- The host controls which functions are registered and exposed to the VM.
-- This allows the host to restrict access to functionality outside the VM sandbox.
-- Dreiton uses signed integers exclusively. Unsigned integer types are intentionally not part of the VM's instruction set.
+* Dreiton runs in a sandbox with no direct memory access from bytecode.
+* A bytecode verifier checks the module before execution and rejects unsafe or invalid bytecode.
+* APIs are registered exclusively by the host during the **bootloader** process, when the VM is being configured.
+* Bytecode cannot load APIs or otherwise control which host functions are available.
+* The host controls which functions are registered and exposed to the VM.
+* This allows the host to restrict access to functionality outside the VM sandbox.
+* Dreiton uses signed integers exclusively. Unsigned integer types are intentionally not part of the VM's instruction set.
 
 ## Toolchain
 
-- **dreiton-asm** — the assembler
-- **dreiton-link** — the linker
-- **dreiton-dump** — the module dump utility
-- **dreiton-debug** — the debugger CLI client
-- **dreiton-launch** — the main launcher, focused on performance
-- **dreiton-inspect** — the launcher focused on debugging, trading performance for additional instrumentation
+* **dreiton-asm** — the assembler
+* **dreiton-link** — the linker
+* **dreiton-dump** — the module dump utility
+* **dreiton-debug** — the debugger CLI client
+* **dreiton-launch** — the main launcher, focused on performance
+* **dreiton-inspect** — the launcher focused on debugging, trading performance for additional instrumentation
 
 ## Static Libraries
 
 Dreiton also provides static libraries for building complete programming languages on top of the VM.
 
-- **dreiton-builder** — a library that provides APIs for generating Dreiton Assembly and can be used as a code generation backend. It is inspired by LLVM IR, but does not perform optimizations; code is generated directly. It depends on other libraries from the Dreiton ecosystem, such as `dreiton-assembler` and `dreiton-image`.
+* **dreiton-builder** — a library that provides APIs for generating Dreiton Assembly and can be used as a code generation backend. It is inspired by LLVM IR, but does not perform optimizations; code is generated directly. It depends on other libraries from the Dreiton ecosystem, such as `dreiton-assembler` and `dreiton-image`.
 
 ## How to Build
 
